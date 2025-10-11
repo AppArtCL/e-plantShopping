@@ -19,6 +19,7 @@ const CartItem = ({ onContinueShopping }) => {
     };
 
     const handleContinueShopping = (e) => {
+        e.preventDefault();
         onContinueShopping(e);
     };
 
@@ -47,6 +48,7 @@ const CartItem = ({ onContinueShopping }) => {
     };
 
     const handleCheckoutShopping = (e) => {
+        e.preventDefault();
         alert('Functionality to be added for future reference');
     };
 
