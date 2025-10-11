@@ -4,33 +4,42 @@ import { removeItem, updateQuantity } from './CartSlice';
 import './CartItem.css';
 
 const CartItem = ({ onContinueShopping }) => {
-  const cart = useSelector(state => state.cart.items);
-  const dispatch = useDispatch();
+    const cart = useSelector(state => state.cart.items);
+    const dispatch = useDispatch();
 
-  // Calculate total amount for all products in the cart
-  const calculateTotalAmount = () => {
- 
-  };
+    // Calculate total amount for all products in the cart
+    const calculateTotalAmount = () => {
+        let total = 0;
+        state.cart.forEach(item => {
+            const quantity = item.quantity;
+            const cost = parseFloat(item.cost.substring(1));  
+            total = total + (quantity * cost);                       
+        });
+        return total;
+    };
 
-  const handleContinueShopping = (e) => {
-   
-  };
+    const handleContinueShopping = (e) => {
+        onContinueShopping(e);
+    };
 
+    const handleIncrement = (item) => {
+        dispatch(updateQuantity({ name: item.name, quantity: item.quantity + 1}));
+    };
 
+    const handleDecrement = (item) => {
+    
+    };
 
-  const handleIncrement = (item) => {
-  };
+    const handleRemove = (item) => {
+    };
 
-  const handleDecrement = (item) => {
-   
-  };
+    // Calculate total cost based on quantity for an item
+    const calculateTotalCost = (item) => {
+    };
 
-  const handleRemove = (item) => {
-  };
-
-  // Calculate total cost based on quantity for an item
-  const calculateTotalCost = (item) => {
-  };
+    const handleCheckoutShopping = (e) => {
+        alert('Functionality to be added for future reference');
+    };
 
   return (
     <div className="cart-container">
