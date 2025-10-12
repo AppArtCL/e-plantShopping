@@ -11,6 +11,14 @@ function ProductList({ onHomeClick }) {
     const dispatch = useDispatch();
     const cartItems = useSelector(state => state.cart.items);
 
+    useEffect(() => {
+        const namesInCart = {};
+        cartItems.forEach(item => {
+            namesInCart[item.name] = true;
+        });
+        setAddedToCart(namesInCart);
+    }, [cartItems]);
+
     const plantsArray = [
         {
             category: "Air Purifying Plants",
